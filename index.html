@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Casa Pizza au feu de bois — Narbonne-Plage</title>
+  <meta name="description" content="Pizzeria artisanale au four à bois à Narbonne-Plage. Pâte maison, levure artisanale, ingrédients frais. Ouvert 7j/7 toute l'année. ☎ 09 80 32 24 23">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =============================================
+       VARIABLES & RESET
+    ============================================= */
+    :root {
+      --bg-dark:          #0D0B08;
+      --bg-medium:        #1B1710;
+      --bg-light:         #FAF7F0;
+      --accent-red:       #C8102E;
+      --accent-red-hover: #E0203E;
+      --accent-gold:      #D4A017;
+      --accent-gold-lt:   #EDBE45;
+      --text-dark:        #FAF7F0;
+      --text-dark-muted:  rgba(250,247,240,0.52);
+      --text-light:       #1A1610;
+      --text-light-muted: #6B5D4F;
+      --font-display:     'Cormorant Garamond', Georgia, serif;
+      --font-body:        'Nunito', sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-dark);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a   { text-decoration: none; color: inherit; }
+    em  { font-style: italic; }
+
+    /* =============================================
+       NAVIGATION
+    ============================================= */
+    #nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 5vw;
+      transition: background 0.45s, backdrop-filter 0.45s;
+    }
+    #nav.scrolled {
+      background: rgba(13,11,8,0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .nav-brand {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .nav-brand span { color: var(--accent-gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-dark-muted);
+      transition: color 0.22s;
+    }
+    .nav-links a:hover { color: var(--text-dark); }
+
+    .nav-btn {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.65rem 1.6rem;
+      background: var(--accent-red);
+      color: #fff;
+      border-radius: 2px;
+      transition: background 0.22s, transform 0.18s;
+    }
+    .nav-btn:hover { background: var(--accent-red-hover); transform: translateY(-1px); }
+
+    /* =============================================
+       SHARED
+    ============================================= */
+    .section-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--accent-gold);
+      margin-bottom: 1.2rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 4.5vw, 3.8rem);
+      font-weight: 600;
+      line-height: 1.05;
+    }
+    .section-body {
+      font-size: 1rem;
+      line-height: 1.78;
+      color: var(--text-dark-muted);
+      max-width: 52ch;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 1rem 2.2rem;
+      background: var(--accent-red);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-radius: 2px;
+      transition: background 0.22s, transform 0.18s;
+    }
+    .btn-primary:hover { background: var(--accent-red-hover); transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-dark-muted);
+      transition: color 0.22s;
+    }
+    .btn-ghost:hover { color: var(--text-dark); }
+
+    /* =============================================
+       1. HERO
+    ============================================= */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 5vw 10vh;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 60%;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(13,11,8,0.97) 0%,
+        rgba(13,11,8,0.72) 38%,
+        rgba(13,11,8,0.28) 65%,
+        rgba(13,11,8,0.1)  100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--accent-gold);
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4.2rem, 9vw, 9rem);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 0.9;
+      letter-spacing: -0.025em;
+      margin-bottom: 2.2rem;
+    }
+    .hero-title span { color: var(--accent-gold); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--text-dark-muted);
+      line-height: 1.72;
+      max-width: 46ch;
+      margin-bottom: 3rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 2.4rem;
+    }
+
+    /* Floating badge top-right */
+    .hero-badge {
+      position: absolute;
+      top: 50%;
+      right: 5vw;
+      transform: translateY(-50%);
+      z-index: 2;
+      text-align: center;
+    }
+    .hero-badge .badge-score {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      line-height: 1;
+    }
+    .hero-badge .badge-stars {
+      font-size: 0.95rem;
+      color: var(--accent-gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.3rem;
+    }
+    .hero-badge .badge-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-dark-muted);
+    }
+
+    /* =============================================
+       2. STORYTELLING
+    ============================================= */
+    #storytelling {
+      background: var(--bg-medium);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .story-text {
+      padding: 10vh 5vw 10vh 7vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .story-text .section-title {
+      color: var(--text-dark);
+      margin-bottom: 1.8rem;
+    }
+    .story-text .section-body { margin-bottom: 1.2rem; }
+
+    .story-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+      margin-top: 2.5rem;
+    }
+    .pillar {
+      padding: 1.2rem 1.4rem;
+      border-left: 2px solid var(--accent-gold);
+      background: rgba(212,160,23,0.06);
+    }
+    .pillar-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .pillar-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-dark-muted);
+    }
+
+    .story-visual {
+      position: relative;
+      min-height: 65vh;
+      overflow: hidden;
+    }
+    .story-visual img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .story-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--bg-medium) 0%, transparent 28%);
+    }
+
+    /* =============================================
+       MARQUEE DIVIDER
+    ============================================= */
+    .marquee-strip {
+      background: var(--accent-red);
+      padding: 1.1rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee-run 20s linear infinite;
+      will-change: transform;
+    }
+    .marquee-item {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.88);
+      padding: 0 2.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+    .marquee-item::after {
+      content: '·';
+      font-style: normal;
+      color: rgba(255,255,255,0.35);
+      font-size: 1.8rem;
+      line-height: 0;
+    }
+    @keyframes marquee-run {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* =============================================
+       3. CARTE / PRIX
+    ============================================= */
+    #carte {
+      background: var(--bg-dark);
+      background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/0b/18/95/pizza-4-saisons-et-burrata.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      position: relative;
+      color: var(--text-dark);
+      padding: 10vh 5vw 12vh;
+    }
+    #carte::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(13,11,8,0.91) 0%,
+        rgba(13,11,8,0.78) 35%,
+        rgba(13,11,8,0.82) 65%,
+        rgba(13,11,8,0.93) 100%
+      );
+      z-index: 0;
+    }
+    #carte > * { position: relative; z-index: 1; }
+
+    #carte .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    #carte .section-label { color: var(--accent-gold); }
+    #carte .section-title { color: var(--text-dark); font-size: clamp(2.8rem, 5vw, 4.2rem); margin-bottom: 0.8rem; }
+    #carte .section-sub {
+      font-size: 0.97rem;
+      color: var(--text-dark-muted);
+      max-width: 48ch;
+      margin: 0 auto;
+      line-height: 1.72;
+    }
+
+    /* ── Menu tabs ── */
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      border-bottom: 1px solid rgba(212,160,23,0.2);
+      margin-bottom: 4rem;
+      padding: 0 5vw;
+      flex-wrap: wrap;
+    }
+    .menu-tab-btn {
+      padding: 0.85rem 2rem;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      color: var(--text-dark-muted);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: all 0.22s;
+      white-space: nowrap;
+    }
+    .menu-tab-btn:hover { color: var(--text-dark); }
+    .menu-tab-btn.active { color: var(--accent-gold); border-bottom-color: var(--accent-gold); }
+
+    /* ── Panels ── */
+    .menu-panel { display: none; padding: 0 5vw; }
+    .menu-panel.active { display: block; }
+
+    .menu-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .menu-col-full { max-width: 660px; margin: 0 auto; }
+
+    /* ── Category ── */
+    .menu-cat { margin-bottom: 2.8rem; }
+    .menu-cat-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--accent-gold);
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(212,160,23,0.2);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      letter-spacing: 0.01em;
+    }
+    .menu-cat-title::before {
+      content: '';
+      display: block;
+      width: 18px; height: 1px;
+      background: var(--accent-gold);
+      opacity: 0.55;
+      flex-shrink: 0;
+    }
+
+    /* ── Size header (pizzas) ── */
+    .menu-size-hdr {
+      display: flex;
+      justify-content: flex-end;
+      gap: 2rem;
+      padding: 0.15rem 0 0.55rem;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-dark-muted);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 0.3rem;
+    }
+    .menu-size-hdr span { min-width: 44px; text-align: right; }
+
+    /* ── Item row ── */
+    .menu-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: background 0.18s;
+      border-radius: 2px;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item:hover {
+      background: rgba(212,160,23,0.05);
+      padding-left: 0.6rem;
+      padding-right: 0.6rem;
+      margin: 0 -0.6rem;
+    }
+
+    .menu-item-left { flex: 1; min-width: 0; }
+    .menu-item-name {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 0.18rem;
+    }
+    .menu-item-desc {
+      font-size: 0.73rem;
+      color: var(--text-dark-muted);
+      line-height: 1.5;
+      font-style: italic;
+    }
+
+    /* Two-size prices (pizzas) */
+    .menu-item-prices {
+      display: flex;
+      gap: 2rem;
+      flex-shrink: 0;
+      align-items: center;
+    }
+    .menu-item-price {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      min-width: 44px;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .menu-item-price.gold { color: var(--accent-gold); }
+
+    /* Single price */
+    .menu-item-price-solo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .menu-note {
+      font-size: 0.77rem;
+      color: var(--text-dark-muted);
+      text-align: center;
+      margin-top: 3rem;
+      padding: 1rem 1.5rem;
+      border: 1px solid rgba(212,160,23,0.14);
+      border-radius: 2px;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.65;
+    }
+
+    /* =============================================
+       4. AVIS CLIENTS
+    ============================================= */
+    #avis {
+      background: var(--bg-dark);
+      padding: 10vh 0 12vh;
+      overflow: hidden;
+    }
+    #avis .section-header {
+      text-align: center;
+      padding: 0 5vw;
+      margin-bottom: 4rem;
+    }
+    #avis .section-title {
+      color: var(--text-dark);
+      font-size: clamp(2.6rem, 4vw, 3.8rem);
+      margin-bottom: 0.8rem;
+    }
+    #avis .avis-sub {
+      font-size: 0.95rem;
+      color: var(--text-dark-muted);
+    }
+
+    /* Carousel */
+    .carousel-wrap {
+      position: relative;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+    }
+    .carousel-track {
+      display: flex;
+      gap: 1.4rem;
+      width: max-content;
+      padding: 0.5rem 1.4rem 1rem;
+      animation: scroll-left 40s linear infinite;
+      will-change: transform;
+      transform: translateZ(0);
+    }
+    .carousel-wrap:hover .carousel-track { animation-play-state: paused; }
+    @keyframes scroll-left {
+      from { transform: translateX(0) translateZ(0); }
+      to   { transform: translateX(-50%) translateZ(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .carousel-track { animation: none; }
+      .carousel-wrap  { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
+    }
+
+    .avis-card {
+      min-width: 330px;
+      max-width: 330px;
+      flex-shrink: 0;
+      background: var(--bg-medium);
+      border: 1px solid rgba(212,160,23,0.14);
+      border-radius: 3px;
+      padding: 1.8rem;
+    }
+    .avis-stars {
+      color: var(--accent-gold);
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+    }
+    .avis-quote {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--text-dark);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+    .avis-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .avis-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-red), var(--accent-gold));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 700; color: #fff;
+      flex-shrink: 0;
+    }
+    .avis-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .avis-source {
+      font-size: 0.7rem;
+      color: var(--text-dark-muted);
+      margin-top: 0.12rem;
+    }
+
+    /* =============================================
+       5. INFORMATIONS PRATIQUES
+    ============================================= */
+    #infos {
+      background: var(--bg-medium);
+      padding: 10vh 7vw 12vh;
+      min-height: 80vh;
+    }
+    #infos .section-header { margin-bottom: 4rem; }
+    #infos .section-title {
+      color: var(--text-dark);
+      font-size: clamp(2.6rem, 4vw, 3.6rem);
+    }
+
+    .infos-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .infos-map {
+      border-radius: 3px;
+      overflow: hidden;
+      height: 400px;
+    }
+    .infos-map iframe {
+      width: 100%; height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .infos-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2.8rem;
+    }
+    .info-block h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid rgba(212,160,23,0.22);
+      margin-bottom: 1.2rem;
+    }
+    .horaires-table { width: 100%; border-collapse: collapse; }
+    .horaires-table td {
+      padding: 0.42rem 0;
+      font-size: 0.9rem;
+      color: var(--text-dark-muted);
+    }
+    .horaires-table td:first-child {
+      font-weight: 700;
+      color: var(--text-dark);
+      width: 42%;
+    }
+    .horaires-note {
+      margin-top: 0.8rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-gold);
+    }
+
+    .contact-list { display: flex; flex-direction: column; gap: 0.9rem; }
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .contact-icon {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: rgba(212,160,23,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .contact-text {
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      line-height: 1.55;
+    }
+    .contact-text a { color: var(--accent-gold); transition: color 0.2s; }
+    .contact-text a:hover { color: var(--accent-gold-lt); }
+
+    /* =============================================
+       CTA FINAL
+    ============================================= */
+    #cta-final {
+      background: var(--bg-dark);
+      padding: 14vh 5vw;
+      text-align: center;
+      border-top: 1px solid rgba(212,160,23,0.12);
+    }
+    .cta-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--accent-gold);
+      margin-bottom: 1.6rem;
+    }
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 6.5vw, 6rem);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 0.95;
+      color: var(--text-dark);
+      margin-bottom: 1.5rem;
+    }
+    .cta-title span { color: var(--accent-gold); }
+    .cta-sub {
+      font-size: 1rem;
+      color: var(--text-dark-muted);
+      margin-bottom: 3.5rem;
+    }
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+    .btn-large {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 1.15rem 3rem;
+      background: var(--accent-red);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-radius: 2px;
+      transition: background 0.22s, transform 0.18s;
+    }
+    .btn-large:hover { background: var(--accent-red-hover); transform: translateY(-2px); }
+    .btn-large-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 1.15rem 3rem;
+      border: 1.5px solid rgba(212,160,23,0.38);
+      color: var(--accent-gold);
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-radius: 2px;
+      transition: all 0.22s;
+    }
+    .btn-large-outline:hover {
+      background: rgba(212,160,23,0.1);
+      border-color: var(--accent-gold);
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: #080706;
+      padding: 2.2rem 7vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      gap: 1rem;
+    }
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--text-dark-muted);
+    }
+    .footer-brand span { color: var(--accent-gold); }
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.18);
+    }
+    .footer-fb a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-dark-muted);
+      transition: color 0.2s;
+    }
+    .footer-fb a:hover { color: var(--text-dark); }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 900px) {
+      #storytelling { grid-template-columns: 1fr; }
+      .story-visual { min-height: 50vh; order: -1; }
+      .story-visual::after {
+        background: linear-gradient(to bottom, var(--bg-medium) 0%, transparent 30%);
+      }
+      .infos-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .nav-links { display: none; }
+      .hero-badge { display: none; }
+    }
+    @media (max-width: 580px) {
+      .hero-title { font-size: clamp(3.4rem, 13vw, 5.5rem); }
+      .story-pillars { grid-template-columns: 1fr 1fr; }
+      .menu-cols { grid-template-columns: 1fr; gap: 2rem; }
+      .menu-tabs { padding: 0; overflow-x: auto; justify-content: flex-start; }
+      footer { flex-direction: column; text-align: center; }
+      .cta-actions { flex-direction: column; align-items: stretch; }
+      .btn-large, .btn-large-outline { text-align: center; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ───────────────────────────── -->
+  <nav id="nav">
+    <span class="nav-brand">La <span>Casa</span> Pizza</span>
+    <ul class="nav-links">
+      <li><a href="#storytelling">Notre histoire</a></li>
+      <li><a href="#carte">La carte</a></li>
+      <li><a href="#avis">Avis</a></li>
+      <li><a href="#infos">Contact</a></li>
+    </ul>
+    <a href="tel:+33980322423" class="nav-btn">Commander</a>
+  </nav>
+
+  <!-- ── 1. HERO ───────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-bg">
+      <img
+        src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/0b/18/95/pizza-4-saisons-et-burrata.jpg"
+        alt="Pizza 4 saisons et burrata au four à bois"
+        loading="eager"
+      >
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow" id="hero-eyebrow">Narbonne-Plage · Ouvert à l'année</p>
+      <h1 class="hero-title" id="hero-title">
+        La vraie pizza<br>
+        <span>au feu de bois.</span>
+      </h1>
+      <p class="hero-sub" id="hero-sub">
+        Pâte préparée chaque matin, levure maison,<br>
+        four à bois traditionnel. À deux pas de la plage.
+      </p>
+      <div class="hero-actions" id="hero-actions">
+        <a href="#carte" class="btn-primary">↓ Voir la carte</a>
+        <a href="tel:+33980322423" class="btn-ghost">☎ 09 80 32 24 23</a>
+      </div>
+    </div>
+
+    <div class="hero-badge" id="hero-badge">
+      <div class="badge-stars">★★★★★</div>
+      <div class="badge-score">4.5</div>
+      <div class="badge-label">591 avis Google</div>
+    </div>
+  </section>
+
+  <!-- ── 2. STORYTELLING ──────────────────────── -->
+  <section id="storytelling">
+    <div class="story-text">
+      <span class="section-label" data-anim="slide-left">001 / Notre histoire</span>
+      <h2 class="section-title" data-anim="slide-left" data-delay="0.12">
+        33 ans de savoir-faire<br>dans chaque pâte.
+      </h2>
+      <p class="section-body" data-anim="slide-left" data-delay="0.22">
+        Mabrouk Traikia n'a pas ouvert une pizzeria comme les autres. Chaque matin, avant même que Narbonne-Plage s'éveille, il prépare sa levure maison — une tradition transmise, une promesse faite à chaque client : <em>ici, rien n'est industriel.</em>
+      </p>
+      <p class="section-body" data-anim="slide-left" data-delay="0.3" style="margin-top:1rem;">
+        Le four à bois crépite, la pâte repose, les ingrédients arrivent frais. C'est ça, La Casa — la seule pizzeria de Narbonne-Plage ouverte à l'année, fidèle à ses clients comme à son terroir méditerranéen.
+      </p>
+
+      <div class="story-pillars">
+        <div class="pillar" data-anim="slide-left" data-delay="0.38">
+          <div class="pillar-num">33+</div>
+          <div class="pillar-label">ans d'expérience</div>
+        </div>
+        <div class="pillar" data-anim="slide-left" data-delay="0.46">
+          <div class="pillar-num">7j/7</div>
+          <div class="pillar-label">toute l'année</div>
+        </div>
+        <div class="pillar" data-anim="slide-left" data-delay="0.54">
+          <div class="pillar-num">4.5★</div>
+          <div class="pillar-label">sur Google</div>
+        </div>
+        <div class="pillar" data-anim="slide-left" data-delay="0.62">
+          <div class="pillar-num">#5</div>
+          <div class="pillar-label">pizzeria à Narbonne</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-visual" data-anim="slide-right">
+      <img
+        src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/66/e6/3d/pizzeria-la-casa.jpg"
+        alt="La Pizzeria La Casa à Narbonne-Plage"
+        loading="lazy"
+      >
+    </div>
+  </section>
+
+  <!-- ── MARQUEE DIVIDER ──────────────────────── -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Pâte maison</span>
+      <span class="marquee-item">Four à bois</span>
+      <span class="marquee-item">Levure artisanale</span>
+      <span class="marquee-item">Ingrédients frais</span>
+      <span class="marquee-item">100% Mozzarella</span>
+      <span class="marquee-item">Narbonne-Plage</span>
+      <span class="marquee-item">Cuisson parfaite</span>
+      <span class="marquee-item">Pâte maison</span>
+      <span class="marquee-item">Four à bois</span>
+      <span class="marquee-item">Levure artisanale</span>
+      <span class="marquee-item">Ingrédients frais</span>
+      <span class="marquee-item">100% Mozzarella</span>
+      <span class="marquee-item">Narbonne-Plage</span>
+      <span class="marquee-item">Cuisson parfaite</span>
+    </div>
+  </div>
+
+  <!-- ── 3. CARTE / PRIX ──────────────────────── -->
+  <section id="carte">
+    <div class="section-header">
+      <span class="section-label" data-anim="fade-up">002 / Notre carte</span>
+      <h2 class="section-title" data-anim="fade-up" data-delay="0.1">Notre Carte</h2>
+      <p class="section-sub" data-anim="fade-up" data-delay="0.2">
+        Pâte fine et croustillante, garnitures généreuses,<br>cuisson parfaite au four à bois traditionnel.
+      </p>
+    </div>
+
+    <nav class="menu-tabs" data-anim="fade-up" data-delay="0.28" role="tablist">
+      <button class="menu-tab-btn active" data-tab="panel-pizzas" role="tab" aria-selected="true">Nos Pizzas</button>
+      <button class="menu-tab-btn" data-tab="panel-table" role="tab" aria-selected="false">À Table</button>
+      <button class="menu-tab-btn" data-tab="panel-desserts" role="tab" aria-selected="false">Desserts</button>
+      <button class="menu-tab-btn" data-tab="panel-boissons" role="tab" aria-selected="false">Boissons</button>
+    </nav>
+
+    <!-- ══ PANEL 1 — PIZZAS ══ -->
+    <div class="menu-panel active" id="panel-pizzas" role="tabpanel">
+      <div class="menu-cols">
+
+        <!-- Colonne gauche : Base Tomate + Base Crème Fraîche -->
+        <div>
+          <!-- Base Tomate -->
+          <div class="menu-cat">
+            <h3 class="menu-cat-title">Base Tomate</h3>
+            <div class="menu-size-hdr">
+              <span>Individuelle</span>
+              <span>Grande</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Margherita</div>
+                <div class="menu-item-desc">Tomate, mozza, olive, origan</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">6,80€</span>
+                <span class="menu-item-price gold">10,50€</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Reine</div>
+                <div class="menu-item-desc">Tomate, mozza, jambon, champignons</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">7,00€</span>
+                <span class="menu-item-price gold">11,00€</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">4 Saisons</div>
+                <div class="menu-item-desc">Tomate, mozza, jambon, artichaut, champignons, olives</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">7,50€</span>
+                <span class="menu-item-price gold">11,50€</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">4 Saisons &amp; Burrata</div>
+                <div class="menu-item-desc">Jambon, artichaut, champignons, olives, burrata fraîche</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">8,50€</span>
+                <span class="menu-item-price gold">14,00€</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Orientale</div>
+                <div class="menu-item-desc">Tomate, mozza, merguez, poivrons, harissa</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">7,50€</span>
+                <span class="menu-item-price gold">12,00€</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Chorizo</div>
+                <div class="menu-item-desc">Tomate, mozza, chorizo</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">7,50€</span>
+                <span class="menu-item-price gold">12,00€</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Végétarienne</div>
+                <div class="menu-item-desc">Tomate, mozza, courgettes, poivrons, aubergines, basilic</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">7,50€</span>
+                <span class="menu-item-price gold">11,50€</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">4 Fromages</div>
+                <div class="menu-item-desc">Tomate, mozza, chèvre, parmesan, emmental</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">7,50€</span>
+                <span class="menu-item-price gold">12,00€</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Base Crème Fraîche -->
+          <div class="menu-cat">
+            <h3 class="menu-cat-title">Base Crème Fraîche</h3>
+            <div class="menu-size-hdr">
+              <span>Individuelle</span>
+              <span>Grande</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Forestière</div>
+                <div class="menu-item-desc">Crème fraîche, champignons, lardons, ail</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">8,00€</span>
+                <span class="menu-item-price gold">13,00€</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Chicken</div>
+                <div class="menu-item-desc">Crème fraîche, poulet, poivrons, mozza</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">8,00€</span>
+                <span class="menu-item-price gold">13,00€</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Bûcheron</div>
+                <div class="menu-item-desc">Crème fraîche, chèvre, miel, noix</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">8,00€</span>
+                <span class="menu-item-price gold">13,00€</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Gastronomiques + Du Chef -->
+        <div>
+          <!-- Gastronomiques -->
+          <div class="menu-cat">
+            <h3 class="menu-cat-title">Gastronomiques</h3>
+            <div class="menu-size-hdr">
+              <span>Individuelle</span>
+              <span>Grande</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Bufalina</div>
+                <div class="menu-item-desc">Mozza di bufala DOP, tomate, basilic frais, huile d'olive</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">8,50€</span>
+                <span class="menu-item-price gold">14,00€</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Merguez</div>
+                <div class="menu-item-desc">Tomate, mozza, merguez, harissa maison, oignons rouges</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">8,00€</span>
+                <span class="menu-item-price gold">13,00€</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Saumon</div>
+                <div class="menu-item-desc">Crème fraîche, saumon fumé, câpres, aneth</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">9,00€</span>
+                <span class="menu-item-price gold">14,50€</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Steak Boursin</div>
+                <div class="menu-item-desc">Crème Boursin, émincé de bœuf, roquette, parmesan</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">9,00€</span>
+                <span class="menu-item-price gold">14,90€</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Du Chef -->
+          <div class="menu-cat">
+            <h3 class="menu-cat-title">Du Chef</h3>
+            <div class="menu-size-hdr">
+              <span>Individuelle</span>
+              <span>Grande</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Cactus</div>
+                <div class="menu-item-desc">Tomate, mozza, chorizo, jalapeños, poivrons grillés</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">8,50€</span>
+                <span class="menu-item-price gold">13,50€</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Arizona</div>
+                <div class="menu-item-desc">Crème fraîche, poulet épicé, cheddar, oignons caramélisés</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">8,50€</span>
+                <span class="menu-item-price gold">13,50€</span>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">La Casa</div>
+                <div class="menu-item-desc">Tomate, mozza, jambon, chorizo, merguez — la création du patron</div>
+              </div>
+              <div class="menu-item-prices">
+                <span class="menu-item-price">9,00€</span>
+                <span class="menu-item-price gold">14,50€</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ PANEL 2 — À TABLE ══ -->
+    <div class="menu-panel" id="panel-table" role="tabpanel">
+      <div class="menu-cols">
+
+        <!-- Colonne gauche -->
+        <div>
+          <!-- Panzzas -->
+          <div class="menu-cat">
+            <h3 class="menu-cat-title">Nos Panzzas</h3>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Panzza Mozza</div>
+                <div class="menu-item-desc">Chausson fourré mozza, tomate, origan</div>
+              </div>
+              <span class="menu-item-price-solo">11,00€</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Panzza Jambon</div>
+                <div class="menu-item-desc">Chausson fourré jambon, mozza, champignons</div>
+              </div>
+              <span class="menu-item-price-solo">11,50€</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Panzza Chorizo</div>
+                <div class="menu-item-desc">Chausson fourré chorizo, mozza, poivrons</div>
+              </div>
+              <span class="menu-item-price-solo">12,00€</span>
+            </div>
+          </div>
+
+          <!-- Carpaccio -->
+          <div class="menu-cat">
+            <h3 class="menu-cat-title">Carpaccio de Boeuf</h3>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Carpaccio de Bœuf</div>
+                <div class="menu-item-desc">Bœuf tranché fin, parmesan, roquette, huile d'olive, câpres</div>
+              </div>
+              <span class="menu-item-price-solo">12,50€</span>
+            </div>
+          </div>
+
+          <!-- Lasagnes -->
+          <div class="menu-cat">
+            <h3 class="menu-cat-title">Lasagnes Maison</h3>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Lasagnes Maison</div>
+                <div class="menu-item-desc">Bolognaise maison, béchamel, fromage gratiné</div>
+              </div>
+              <span class="menu-item-price-solo">11,50€</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Salades -->
+        <div>
+          <div class="menu-cat">
+            <h3 class="menu-cat-title">Salade Maison</h3>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Salade Verte</div>
+                <div class="menu-item-desc">Laitue, tomate, concombre, vinaigrette maison</div>
+              </div>
+              <span class="menu-item-price-solo">7,00€</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Salade Niçoise</div>
+                <div class="menu-item-desc">Thon, œuf dur, tomate, olives noires, anchois</div>
+              </div>
+              <span class="menu-item-price-solo">11,00€</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Salade du Chef</div>
+                <div class="menu-item-desc">Poulet grillé, roquette, parmesan, tomates cerises, croûtons</div>
+              </div>
+              <span class="menu-item-price-solo">12,00€</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Salade Saumon</div>
+                <div class="menu-item-desc">Saumon fumé, mesclun, câpres, citron, crème</div>
+              </div>
+              <span class="menu-item-price-solo">12,50€</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ PANEL 3 — DESSERTS ══ -->
+    <div class="menu-panel" id="panel-desserts" role="tabpanel">
+      <div class="menu-col-full">
+        <div class="menu-cat">
+          <h3 class="menu-cat-title">Nos Desserts</h3>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Tiramisu Speculoos</div>
+              <div class="menu-item-desc">Mascarpone maison, speculoos croquants, espresso serré — préparé chaque soir</div>
+            </div>
+            <span class="menu-item-price-solo">5,50€</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Fondant au Chocolat</div>
+              <div class="menu-item-desc">Cœur coulant au chocolat noir, boule de glace vanille</div>
+            </div>
+            <span class="menu-item-price-solo">5,50€</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Glace</div>
+              <div class="menu-item-desc">2 boules au choix</div>
+            </div>
+            <span class="menu-item-price-solo">3,50€</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PANEL 4 — BOISSONS ══ -->
+    <div class="menu-panel" id="panel-boissons" role="tabpanel">
+      <div class="menu-cols">
+
+        <!-- Colonne gauche : Softs + Cafés -->
+        <div>
+          <div class="menu-cat">
+            <h3 class="menu-cat-title">Nos Boissons</h3>
+            <div class="menu-item">
+              <div class="menu-item-left"><div class="menu-item-name">Coca-Cola</div><div class="menu-item-desc">33 cl</div></div>
+              <span class="menu-item-price-solo">2,50€</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left"><div class="menu-item-name">Coca Zéro</div><div class="menu-item-desc">33 cl</div></div>
+              <span class="menu-item-price-solo">2,50€</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left"><div class="menu-item-name">Orangina</div><div class="menu-item-desc">33 cl</div></div>
+              <span class="menu-item-price-solo">2,50€</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left"><div class="menu-item-name">Perrier</div><div class="menu-item-desc">33 cl</div></div>
+              <span class="menu-item-price-solo">2,50€</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left"><div class="menu-item-name">Jus de Fruits</div><div class="menu-item-desc">20 cl</div></div>
+              <span class="menu-item-price-solo">2,50€</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left"><div class="menu-item-name">Eau Plate</div><div class="menu-item-desc">50 cl</div></div>
+              <span class="menu-item-price-solo">2,00€</span>
+            </div>
+          </div>
+
+          <div class="menu-cat">
+            <h3 class="menu-cat-title">Nos Cafés</h3>
+            <div class="menu-item">
+              <div class="menu-item-left"><div class="menu-item-name">Expresso</div></div>
+              <span class="menu-item-price-solo">1,50€</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left"><div class="menu-item-name">Allongé</div></div>
+              <span class="menu-item-price-solo">1,50€</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left"><div class="menu-item-name">Café Crème</div></div>
+              <span class="menu-item-price-solo">2,00€</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left"><div class="menu-item-name">Thé / Infusion</div></div>
+              <span class="menu-item-price-solo">2,00€</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Bières + Vins -->
+        <div>
+          <div class="menu-cat">
+            <h3 class="menu-cat-title">Nos Bières</h3>
+            <div class="menu-item">
+              <div class="menu-item-left"><div class="menu-item-name">1664</div><div class="menu-item-desc">33 cl</div></div>
+              <span class="menu-item-price-solo">3,50€</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left"><div class="menu-item-name">Heineken</div><div class="menu-item-desc">33 cl</div></div>
+              <span class="menu-item-price-solo">3,50€</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left"><div class="menu-item-name">Desperados</div><div class="menu-item-desc">33 cl</div></div>
+              <span class="menu-item-price-solo">4,00€</span>
+            </div>
+          </div>
+
+          <div class="menu-cat">
+            <h3 class="menu-cat-title">Nos Vins</h3>
+            <div class="menu-item">
+              <div class="menu-item-left"><div class="menu-item-name">Rosé du Pays</div><div class="menu-item-desc">Verre 15 cl</div></div>
+              <span class="menu-item-price-solo">3,00€</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left"><div class="menu-item-name">Rouge Languedoc</div><div class="menu-item-desc">Verre 15 cl</div></div>
+              <span class="menu-item-price-solo">3,00€</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-left"><div class="menu-item-name">Blanc Sec</div><div class="menu-item-desc">Verre 15 cl</div></div>
+              <span class="menu-item-price-solo">3,00€</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="menu-note" data-anim="fade-up">
+      Pizzas individuelles (16 cm) disponibles à partir de 6,80 € · Prix indicatifs — se renseigner directement au restaurant · <strong>09 80 32 24 23</strong>
+    </div>
+  </section>
+
+  <!-- ── 4. AVIS CLIENTS ──────────────────────── -->
+  <section id="avis">
+    <div class="section-header">
+      <span class="section-label" data-anim="fade-up">003 / Ce qu'ils disent</span>
+      <h2 class="section-title" data-anim="fade-up" data-delay="0.12">La parole à nos clients</h2>
+      <p class="avis-sub" data-anim="fade-up" data-delay="0.22">Plus de 591 avis Google · Note moyenne 4.5 / 5</p>
+    </div>
+
+    <div class="carousel-wrap" data-anim="fade-up" data-delay="0.32">
+      <div class="carousel-track">
+
+        <!-- ── 10 avis originaux ── -->
+        <div class="avis-card">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"Best pizza of my life. Everything is great — staff, boss who are friendly and helpful."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">NG</div>
+            <div><div class="avis-name">Nathan G</div><div class="avis-source">TripAdvisor · Juil. 2024</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"Unforgettable experience! Warm welcome, fabulous pizzas. The owner even drove us back — a rare gem."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">IB</div>
+            <div><div class="avis-name">Isabelle Baudier</div><div class="avis-source">Sluurpy · Client vérifié</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"REAL PIZZAS — well stocked and exceptional dough. The chorizo pizza is a killer 🤩"</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">CV</div>
+            <div><div class="avis-name">Client vérifié</div><div class="avis-source">TripAdvisor · Août 2024</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"The thick crust is very good — real cooking, real ingredients. You can taste the difference."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">MM</div>
+            <div><div class="avis-name">Maeliss M</div><div class="avis-source">TripAdvisor · Mars 2025</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"Family team, top quality products, excellent service. The waiting time is worth it for quality like this."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">AL</div>
+            <div><div class="avis-name">Alexandra</div><div class="avis-source">Sluurpy · Client vérifié</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"Warm welcome, excellent pizza, great value. We'll definitely come back."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">VP</div>
+            <div><div class="avis-name">Vane P</div><div class="avis-source">Sluurpy · Client vérifié</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"As a vegetarian, I often struggle to find pizzerias that invest so much in vegetarian options. Super good, very welcoming."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">NV</div>
+            <div><div class="avis-name">Noam V</div><div class="avis-source">TripAdvisor · Mars 2025</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"Incredible pizzas served with a really nice chili oil. Staff so friendly and accommodating."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">MA</div>
+            <div><div class="avis-name">Maddison</div><div class="avis-source">Google · Client vérifié</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"Priority service with children, quality pizza, dough and ingredients excellent."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">NC</div>
+            <div><div class="avis-name">Nicolas Croce</div><div class="avis-source">Sluurpy · Client vérifié</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"Pleasantly surprised by the quality and the welcoming. A very pleasant moment — we'll be back."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">NP</div>
+            <div><div class="avis-name">Nelly P</div><div class="avis-source">TripAdvisor · Oct. 2025</div></div>
+          </div>
+        </div>
+
+        <!-- ── 10 duplicats pour boucle seamless ── -->
+        <div class="avis-card" aria-hidden="true">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"Best pizza of my life. Everything is great — staff, boss who are friendly and helpful."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">NG</div>
+            <div><div class="avis-name">Nathan G</div><div class="avis-source">TripAdvisor · Juil. 2024</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card" aria-hidden="true">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"Unforgettable experience! Warm welcome, fabulous pizzas. The owner even drove us back — a rare gem."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">IB</div>
+            <div><div class="avis-name">Isabelle Baudier</div><div class="avis-source">Sluurpy · Client vérifié</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card" aria-hidden="true">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"REAL PIZZAS — well stocked and exceptional dough. The chorizo pizza is a killer 🤩"</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">CV</div>
+            <div><div class="avis-name">Client vérifié</div><div class="avis-source">TripAdvisor · Août 2024</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card" aria-hidden="true">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"The thick crust is very good — real cooking, real ingredients. You can taste the difference."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">MM</div>
+            <div><div class="avis-name">Maeliss M</div><div class="avis-source">TripAdvisor · Mars 2025</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card" aria-hidden="true">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"Family team, top quality products, excellent service. The waiting time is worth it for quality like this."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">AL</div>
+            <div><div class="avis-name">Alexandra</div><div class="avis-source">Sluurpy · Client vérifié</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card" aria-hidden="true">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"Warm welcome, excellent pizza, great value. We'll definitely come back."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">VP</div>
+            <div><div class="avis-name">Vane P</div><div class="avis-source">Sluurpy · Client vérifié</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card" aria-hidden="true">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"As a vegetarian, I often struggle to find pizzerias that invest so much in vegetarian options. Super good, very welcoming."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">NV</div>
+            <div><div class="avis-name">Noam V</div><div class="avis-source">TripAdvisor · Mars 2025</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card" aria-hidden="true">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"Incredible pizzas served with a really nice chili oil. Staff so friendly and accommodating."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">MA</div>
+            <div><div class="avis-name">Maddison</div><div class="avis-source">Google · Client vérifié</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card" aria-hidden="true">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"Priority service with children, quality pizza, dough and ingredients excellent."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">NC</div>
+            <div><div class="avis-name">Nicolas Croce</div><div class="avis-source">Sluurpy · Client vérifié</div></div>
+          </div>
+        </div>
+
+        <div class="avis-card" aria-hidden="true">
+          <div class="avis-stars">★★★★★</div>
+          <blockquote class="avis-quote">"Pleasantly surprised by the quality and the welcoming. A very pleasant moment — we'll be back."</blockquote>
+          <div class="avis-author">
+            <div class="avis-avatar">NP</div>
+            <div><div class="avis-name">Nelly P</div><div class="avis-source">TripAdvisor · Oct. 2025</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 5. INFORMATIONS PRATIQUES ────────────── -->
+  <section id="infos">
+    <div class="section-header">
+      <span class="section-label" data-anim="fade-up">004 / Nous trouver</span>
+      <h2 class="section-title" data-anim="fade-up" data-delay="0.12">Venez nous rendre visite</h2>
+    </div>
+
+    <div class="infos-grid">
+      <div class="infos-map" data-anim="slide-left" data-delay="0.18">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2000!2d3.1698928!3d43.1634978!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12b1010531479d6f%3A0xcf56b323e954b346!2sLa%20Casa%20Pizza%20au%20feu%20de%20bois!5e0!3m2!1sfr!2sfr!4v1700000000000"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Localisation La Casa Pizza Narbonne-Plage"
+        ></iframe>
+      </div>
+
+      <div class="infos-details" data-anim="slide-right" data-delay="0.18">
+
+        <div class="info-block">
+          <h3>Horaires d'ouverture</h3>
+          <table class="horaires-table">
+            <tr><td>Lun – Mar</td><td>17h00 – 22h30</td></tr>
+            <tr><td>Mercredi</td><td>17h00 – 22h00</td></tr>
+            <tr><td>Jeu – Dim</td><td>17h00 – 22h30</td></tr>
+          </table>
+          <p class="horaires-note">✓ Ouvert toute l'année · 7 jours / 7</p>
+        </div>
+
+        <div class="info-block">
+          <h3>Contact & accès</h3>
+          <div class="contact-list">
+            <div class="contact-row">
+              <div class="contact-icon">📞</div>
+              <div class="contact-text"><a href="tel:+33980322423">09 80 32 24 23</a></div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon">📍</div>
+              <div class="contact-text">
+                1 Avenue de la Falaise<br>
+                Résidence Les Jardins d'Ulysse<br>
+                11100 Narbonne-Plage
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon">🛵</div>
+              <div class="contact-text">
+                Sur place · À emporter · Livraison · Drive
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon">♿</div>
+              <div class="contact-text">Accès PMR · Parking · Terrasse extérieure</div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon">📘</div>
+              <div class="contact-text">
+                <a href="https://www.facebook.com/p/Casa-pizza-narbonne-plage-100081775497817/"
+                   target="_blank" rel="noopener noreferrer">
+                  Suivez-nous sur Facebook
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA FINAL ─────────────────────────────── -->
+  <section id="cta-final" data-persist="true">
+    <p class="cta-label" data-anim="fade-up">Commandez ce soir</p>
+    <h2 class="cta-title" data-anim="fade-up" data-delay="0.12">
+      La meilleure pizza<br>
+      de <span>Narbonne-Plage</span><br>
+      vous attend.
+    </h2>
+    <p class="cta-sub" data-anim="fade-up" data-delay="0.22">
+      Ouverts 7j/7 à partir de 17h · Sur place, à emporter ou en livraison
+    </p>
+    <div class="cta-actions" data-anim="fade-up" data-delay="0.32">
+      <a href="tel:+33980322423" class="btn-large">☎ 09 80 32 24 23</a>
+      <a href="https://www.google.com/maps/place/La+Casa+Pizza+au+feu+de+bois/@43.1634978,3.1698928"
+         target="_blank" rel="noopener noreferrer"
+         class="btn-large-outline">📍 Nous trouver</a>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ────────────────────────────────── -->
+  <footer>
+    <span class="footer-brand">La <span>Casa</span> Pizza</span>
+    <span class="footer-copy">© 2024 La Casa Pizzeria · 1 Av. de la Falaise, 11100 Narbonne-Plage</span>
+    <div class="footer-fb">
+      <a href="https://www.facebook.com/p/Casa-pizza-narbonne-plage-100081775497817/"
+         target="_blank" rel="noopener noreferrer">
+        fb · Facebook
+      </a>
+    </div>
+  </footer>
+
+  <!-- ── SCRIPTS : Lenis → GSAP → ScrollTrigger ── -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // ── Lenis smooth scroll ─────────────────────
+    const lenis = new Lenis({
+      lerp: 0.08,
+      duration: 1.2,
+      easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+    });
+
+    // Synchronisation obligatoire Lenis ↔ GSAP
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(time => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    // ── Nav scroll effect ───────────────────────
+    ScrollTrigger.create({
+      start: 'top -80',
+      onUpdate: self => {
+        document.getElementById('nav').classList.toggle('scrolled', self.progress > 0);
+      }
+    });
+
+    // ── Hero entrance (page load) ───────────────
+    gsap.set(['#hero-eyebrow','#hero-title','#hero-sub','#hero-actions','#hero-badge'], {
+      opacity: 0, y: 40
+    });
+    gsap.set('#hero-badge', { y: 20 });
+
+    const heroTl = gsap.timeline({ delay: 0.2, defaults: { ease: 'power3.out' } });
+    heroTl
+      .to('#hero-eyebrow',  { opacity:1, y:0, duration:0.75 }, 0)
+      .to('#hero-title',    { opacity:1, y:0, duration:1.0  }, 0.18)
+      .to('#hero-sub',      { opacity:1, y:0, duration:0.85 }, 0.45)
+      .to('#hero-actions',  { opacity:1, y:0, duration:0.8  }, 0.62)
+      .to('#hero-badge',    { opacity:1, y:0, duration:0.75 }, 0.78);
+
+    // ── ScrollTrigger animations ────────────────
+    document.querySelectorAll('[data-anim]').forEach(el => {
+      if (el.closest('#hero')) return; // hero handled above
+
+      const type  = el.dataset.anim;
+      const delay = parseFloat(el.dataset.delay || 0);
+
+      const init = { opacity: 0 };
+      const to   = { opacity: 1, duration: 0.9, ease: 'power3.out', delay };
+
+      if (type === 'fade-up')    { init.y = 50;   to.y = 0; }
+      if (type === 'slide-left') { init.x = -80;  to.x = 0; }
+      if (type === 'slide-right'){ init.x = 80;   to.x = 0; }
+      if (type === 'scale-up')   { init.scale = 0.88; to.scale = 1; to.ease = 'power2.out'; to.duration = 1.0; }
+
+      gsap.set(el, init);
+
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 86%',
+        once: true,
+        onEnter: () => gsap.to(el, to)
+      });
+    });
+
+    // ── Menu tabs ────────────────────────────────
+    document.querySelectorAll('.menu-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.menu-tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        const targetId = btn.dataset.tab;
+        document.querySelectorAll('.menu-panel').forEach(panel => {
+          panel.classList.remove('active');
+        });
+        const target = document.getElementById(targetId);
+        if (target) {
+          target.classList.add('active');
+          gsap.fromTo(target,
+            { opacity: 0, y: 14 },
+            { opacity: 1, y: 0, duration: 0.38, ease: 'power2.out' }
+          );
+        }
+      });
+    });
+
+    // ── Smooth anchor scroll ────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        lenis.scrollTo(target, { offset: -72, duration: 1.3 });
+      });
+    });
+  </script>
+
+</body>
+</html>
