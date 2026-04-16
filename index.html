@@ -157,6 +157,17 @@
       transform-origin: center;
     }
 
+    /* Vidéo hero */
+    .hero-video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 1;
+    }
+    /* Le fallback .hero-bg est masqué quand la vidéo est présente */
+    .hero-video ~ .hero-bg { display: none; }
+
     .hero-overlay {
       position: absolute; inset: 0;
       z-index: 2;
@@ -1221,6 +1232,9 @@
        SECTION 1 — HERO
   ============================================================ -->
   <section id="hero">
+    <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto">
+      <source src="ambiance.mp4" type="video/mp4">
+    </video>
     <div class="hero-bg" id="hero-bg"></div>
     <div class="hero-overlay"></div>
     <div class="hero-grain" role="presentation" aria-hidden="true"></div>
@@ -1404,7 +1418,7 @@
   <section id="philosophie">
     <div class="philo-hero" style="background-image:url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/66/e6/3d/pizzeria-la-casa.jpg')">
       <div class="philo-hero-overlay"></div>
-      <div class="philo-hero-content" data-anim="fade-up">
+      <div class="philo-hero-content">
         <span class="section-label">004 / Notre philosophie</span>
         <h2 class="section-title">33 ans de passion<br>au feu de bois</h2>
       </div>
@@ -1429,7 +1443,7 @@
         </div>
       </div>
     </div>
-    <div class="philo-values" data-anim="stagger-up">
+    <div class="philo-values">
       <div class="philo-value">
         <div class="philo-value-icon">🌾</div>
         <h4 class="philo-value-title">Authenticité</h4>
@@ -1453,7 +1467,7 @@
   ============================================================ -->
   <section id="preuve-sociale">
     <div class="ps-inner">
-      <div class="ps-header" data-anim="fade-up">
+      <div class="ps-header">
         <span class="section-label" style="color:rgba(212,160,23,0.7)">005 / En chiffres</span>
         <h2 class="section-title" style="color:#f5f0e8">La confiance,<br>ça se mesure</h2>
       </div>
@@ -1489,7 +1503,7 @@
   <!-- ============================================================
        SECTION 6 — AVIS CLIENTS (CARROUSEL)
   ============================================================ -->
-  <section id="avis" data-anim="fade-up">
+  <section id="avis">
     <div class="section-inner" style="text-align:center;padding-bottom:4rem">
       <span class="section-label">006 / Ils témoignent</span>
       <h2 class="section-title">Ce que disent<br>nos clients</h2>
@@ -1604,7 +1618,7 @@
   <!-- ============================================================
        SECTION 7 — NOUS TROUVER
   ============================================================ -->
-  <section id="nous-trouver" data-anim="fade-up">
+  <section id="nous-trouver">
     <div class="trouver-header">
       <span class="section-label">007 / Nous trouver</span>
       <h2 class="section-title">Venez nous rendre visite</h2>
@@ -1754,6 +1768,16 @@
       ease: 'none',
       scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
     });
+
+    // ── Hero parallax vidéo ──
+    const heroVideo = document.getElementById('hero-video');
+    if (heroVideo) {
+      gsap.to(heroVideo, {
+        yPercent: 12,
+        ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+      });
+    }
 
     // ── Mobile nav hamburger ──
     function toggleMobileNav() {
